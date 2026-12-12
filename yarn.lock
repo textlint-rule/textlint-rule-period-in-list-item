@@ -1583,12 +1583,10 @@ character-reference-invalid@^1.0.0:
   resolved "https://registry.yarnpkg.com/character-reference-invalid/-/character-reference-invalid-1.1.4.tgz#083329cda0eae272ab3dbbf37e9a382c13af1560"
   integrity sha512-mKKUkUbhPpQlCOfIuZkvSEgktjPFIsZKRRbC6KWVEMvlzblj3i3asQv5ODsrwt0N3pHAEvjP8KTQPHkp0+6jOg==
 
-check-ends-with-period@^3.0.1:
-  version "3.0.1"
-  resolved "https://registry.yarnpkg.com/check-ends-with-period/-/check-ends-with-period-3.0.1.tgz#48b015c1d75e2e60b019207d85a31509f4dfa318"
-  integrity sha512-NMHy7AsIHpW/TjXIe0uxdLoCMEJIIcCz9aN5Z1UXlZCjO7zoTbFFP4mT3xPfk5RguzaQTP+RkvMJETnbXajgrQ==
-  dependencies:
-    emoji-regex "^10.1.0"
+check-ends-with-period@^4.0.0:
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/check-ends-with-period/-/check-ends-with-period-4.0.0.tgz#906bc7aa120675ecd06d714bab2d2ed585ffcd00"
+  integrity sha512-pzXVf/wcdJ5kRKUKtA++YkEYFmC5TWMvvjlwHFKo7jQ4kEwpA/Cpxe8iNZYUXBybIsy1vtWQ5Ztvfag2F+/8Tg==
 
 chokidar@3.5.3, chokidar@^3.4.0:
   version "3.5.3"
@@ -1763,11 +1761,6 @@ electron-to-chromium@^1.4.251:
   version "1.4.284"
   resolved "https://registry.yarnpkg.com/electron-to-chromium/-/electron-to-chromium-1.4.284.tgz#61046d1e4cab3a25238f6bf7413795270f125592"
   integrity sha512-M8WEXFuKXMYMVr45fo8mq0wUrrJHheiKZf6BArTKk9ZBYCKJEOU5H8cdWgDT+qCVZf7Na4lVUaZsA+h6uA9+PA==
-
-emoji-regex@^10.1.0:
-  version "10.1.0"
-  resolved "https://registry.yarnpkg.com/emoji-regex/-/emoji-regex-10.1.0.tgz#d50e383743c0f7a5945c47087295afc112e3cf66"
-  integrity sha512-xAEnNCT3w2Tg6MA7ly6QqYJvEoY1tm9iIjJ3yMKK9JPlWuRHAMoe5iETwQnx3M9TVbFMfsrBgWKR+IsmswwNjg==
 
 emoji-regex@^8.0.0:
   version "8.0.0"

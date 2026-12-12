@@ -92,6 +92,47 @@ tester.run("textlint-rule-period-in-list-item", rule, {
         },
     ],
     invalid: [
+        // surrogate pairs before the end
+        {
+            text: `- 😆 item1.`,
+            output: `- 😆 item1`,
+            errors: [
+                {
+                    "message": `Should remove period mark(".") at end of list item.`,
+                    line: 1,
+                    column: 11
+                }
+            ]
+        },
+        {
+            text: `- 😆 item1`,
+            output: `- 😆 item1.`,
+            options: {
+                periodMark: ".",
+                forceAppendPeriod: true
+            },
+            errors: [
+                {
+                    "message": `Not exist period mark(".") at end of list item.`,
+                    line: 1,
+                    column: 10
+                }
+            ]
+        },
+        {
+            text: `- 😆 item1。`,
+            output: `- 😆 item1.`,
+            options: {
+                periodMark: "."
+            },
+            errors: [
+                {
+                    "message": `Prefer to use period mark(".") at end of list item.`,
+                    line: 1,
+                    column: 11
+                }
+            ]
+        },
         // remove period mark
         {
             text: `- item1.`,

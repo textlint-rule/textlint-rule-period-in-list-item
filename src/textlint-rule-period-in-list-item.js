@@ -6,10 +6,10 @@ import { checkEndsWithPeriod } from "check-ends-with-period";
  * check `text` that the end is not periodMark
  * @param {string} text
  * @param {string[]} periodMarks
- * @returns {{valid: boolean, periodMark: string, index: number}}
+ * @returns {{valid: boolean, periodMark: string, range: [number, number]}}
  */
 const checkEndsWithoutPeriodMark = (text, periodMarks) => {
-    const {periodMark, index} = checkEndsWithPeriod(text, {
+    const {periodMark, range} = checkEndsWithPeriod(text, {
         periodMarks
     });
     // actually periodMark is at end.
@@ -18,13 +18,13 @@ const checkEndsWithoutPeriodMark = (text, periodMarks) => {
         return {
             valid: false,
             periodMark,
-            index
+            range
         };
     }
     return {
         valid: true,
         periodMark,
-        index
+        range
     };
 };
 /**
@@ -97,14 +97,16 @@ const reporter = (context, options = {}) => {
             const text = getSource(firstParagraphNode);
             // Prefer no needed period, but exist period
             if (isNotNeededPeriodMark) {
-                const {valid, periodMark, index} = checkEndsWithoutPeriodMark(text, periodMarks);
+                const {valid, periodMark, range} = checkEndsWithoutPeriodMark(text, periodMarks);
                 if (valid) {
                     return;
                 }
+                // range is [start, end) of periodMark in UTF-16 code units, same as textlint's index
+                const [index] = range;
                 // should be remove period mark
                 report(firstParagraphNode, new RuleError(`Should remove period mark("${periodMark}") at end of list item.`, {
                     index,
-                    fix: fixer.replaceTextRange([index, index + periodMark.length], "")
+                    fix: fixer.replaceTextRange(range, "")
                 }));
                 return;
             }
@@ -116,11 +118,13 @@ const reporter = (context, options = {}) => {
                     return;
                 }
             }
-            const {valid, periodMark, index} = checkEndsWithPeriod(text, {
+            const {valid, periodMark, range} = checkEndsWithPeriod(text, {
                 periodMarks,
                 allowPeriodMarks,
                 allowEmoji,
             });
+            // range is [start, end) of periodMark in UTF-16 code units, same as textlint's index
+            const [index, end] = range;
             // Prefer to use period
             if (valid) {
                 //  but exist difference period
@@ -136,14 +140,14 @@ const reporter = (context, options = {}) => {
                 }
                 report(firstParagraphNode, new RuleError(`Prefer to use period mark("${preferPeriodMark}") at end of list item.`, {
                     index,
-                    fix: fixer.replaceTextRange([index, index + periodMark.length], preferPeriodMark)
+                    fix: fixer.replaceTextRange(range, preferPeriodMark)
                 }));
             } else {
                 // but not exist period
                 if (forceAppendPeriod) {
                     report(firstParagraphNode, new RuleError(`Not exist period mark("${preferPeriodMark}") at end of list item.`, {
                         index,
-                        fix: fixer.replaceTextRange([index + 1, index + 1], preferPeriodMark)
+                        fix: fixer.replaceTextRange([end, end], preferPeriodMark)
                     }));
                 } else {
                     report(firstParagraphNode, new RuleError(`Not exist period mark("${preferPeriodMark}") at end of list item.`, {
