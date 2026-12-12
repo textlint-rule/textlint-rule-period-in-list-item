@@ -4,6 +4,9 @@
   },
   "author": "azu",
   "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "files": [
     "bin/",
     "lib/",
@@ -34,6 +37,6 @@
     "textlint-scripts": "^12.5.0"
   },
   "dependencies": {
-    "check-ends-with-period": "^3.0.1"
+    "check-ends-with-period": "^4.0.0"
   }
 }
